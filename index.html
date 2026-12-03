@@ -8,15 +8,12 @@
 <meta name="theme-color" content="#2fa84f">
 <meta property="og:title" content="Lost Remains: Adventure">
 <meta property="og:description" content="A Roblox adventure game by PumKL. Follow the devlogs and development progress.">
-<!-- Изменено: локальный путь к фону -->
 <meta property="og:image" content="plains-hd.png">
-<!-- Изменено: локальный путь к иконке -->
-<link rel="icon" type="image/png" href="logo.jpg">
-<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<!-- Изменено: локальный путь к фону -->
 <link rel="preload" as="image" href="plains-hd.png">
 <style>
 :root{
@@ -52,7 +49,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #app{transition:opacity .35s ease, filter .35s ease}
 #app.lang-switching{opacity:.6;filter:blur(1.5px)}
 
-/* ── Clouds & Trees & Light ── */
+/* ── Clouds & Light ── */
 .sky-effects{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 .sunburst{
   position:absolute;top:-20%;left:50%;transform:translateX(-50%);
@@ -75,23 +72,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 }
 @keyframes drift{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
 @keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
-
-/* Silhouettes of trees */
-.forest-bg{
-  position:absolute;bottom:-10px;left:0;right:0;height:250px;z-index:0;pointer-events:none;
-  display:flex;justify-content:space-between;align-items:flex-end;
-  padding:0 5vw;
-}
-.tree{
-  fill:var(--forest);opacity:0.85;
-  filter:drop-shadow(0 -4px 10px rgba(0,0,0,0.15));
-  transform-origin:bottom center;
-  animation:swayTree 6s ease-in-out infinite alternate;
-}
-.tree:nth-child(2){animation-delay:-2s;height:150px;opacity:0.6;}
-.tree:nth-child(3){animation-delay:-4s;height:180px;}
-.tree:nth-child(1){height:220px;}
-@keyframes swayTree{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 
 /* Falling leaves */
 .leaf{
@@ -216,7 +196,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
     linear-gradient(180deg,rgba(60,170,255,.25) 0%,transparent 28%,transparent 62%,rgba(20,80,40,.25) 100%);
 }
 .hero .clouds{z-index:-1;bottom:45%}
-.hero__hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:130px;z-index:1;pointer-events:none}
 .hero__inner{position:relative;z-index:3;max-width:1000px}
 .kicker{
   display:inline-flex;align-items:center;gap:.55rem;
@@ -516,7 +495,6 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
   .overall{grid-template-columns:1fr;text-align:left}
   .foot{flex-direction:column;align-items:flex-start}
   .hero__head{flex-direction:column;align-items:flex-start;gap:1.1rem}
-  .forest-bg{padding: 0 2vw;}
 }
 @media (max-width:460px){
   .stats{grid-template-columns:1fr 1fr;gap:.7rem}
@@ -533,7 +511,7 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
   .reveal,.reveal-pop,.intro{opacity:1!important;transform:none!important;filter:none!important}
   .hero__title .l2{transform:rotate(-2.5deg)!important}
   .hero__logo img{animation:none!important}
-  .leaf,.tree{display:none}
+  .leaf{display:none}
 }
 </style>
 </head>
@@ -545,7 +523,7 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
     <clipPath id="cloudClip" clipPathUnits="userSpaceOnUse">
       <circle cx="60" cy="80" r="30"/><circle cx="98" cy="58" r="40"/><circle cx="146" cy="52" r="36"/><circle cx="186" cy="76" r="28"/><circle cx="124" cy="86" r="28"/><rect x="36" y="78" width="172" height="34" rx="17"/>
     </clipPath>
-    
+
     <!-- Облако 1: Классическое (без спиралек) -->
     <symbol id="cloud1" viewBox="0 0 240 120">
       <g fill="#ffffff" stroke="#9fcdf3" stroke-width="6" stroke-linejoin="round"><circle cx="60" cy="80" r="30"/><circle cx="98" cy="58" r="40"/><circle cx="146" cy="52" r="36"/><circle cx="186" cy="76" r="28"/><circle cx="124" cy="86" r="28"/><rect x="36" y="78" width="172" height="34" rx="17"/></g>
@@ -575,13 +553,6 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
     <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#8be35b"/><stop offset="1" stop-color="#2fa84f"/>
     </linearGradient>
-
-    <!-- Силуэт дерева -->
-    <symbol id="treeSilhouette" viewBox="0 0 100 200">
-      <path d="M48,200 L52,200 L52,120 L48,120 Z" />
-      <path d="M50,120 C20,130 10,100 20,80 C10,60 30,30 50,40 C70,30 90,60 80,80 C90,100 80,130 50,120 Z" />
-      <path d="M50,80 C30,90 20,60 35,50 C25,30 50,10 50,30 C50,10 75,30 65,50 C80,60 70,90 50,80 Z" />
-    </symbol>
   </defs>
 </svg>
 
@@ -592,8 +563,7 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
 <header class="topbar" id="topbar">
   <div class="wrap topbar__inner">
     <a class="brand" href="#top">
-      <!-- Изменено: локальный путь к логотипу -->
-      <span class="brand__logo"><img src="logo.jpg" width="40" height="40" alt="" draggable="false"></span>
+      <span class="brand__logo"><img src="logo.png" width="40" height="40" alt="" draggable="false"></span>
       <span class="brand__name">Lost Remains<span>: Adventure</span></span>
     </a>
     <nav class="nav">
@@ -618,16 +588,8 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
   <div class="sky-effects">
     <div class="sunburst"></div>
   </div>
-  <!-- Изменено: локальный путь к фону -->
   <img class="hero__bg" id="heroBg" alt="" fetchpriority="high" src="plains-hd.png">
   <div class="hero__shade"></div>
-  
-  <!-- Деревья на заднем плане -->
-  <div class="forest-bg">
-    <svg class="tree" viewBox="0 0 100 200"><use href="#treeSilhouette"/></svg>
-    <svg class="tree" viewBox="0 0 100 200"><use href="#treeSilhouette"/></svg>
-    <svg class="tree" viewBox="0 0 100 200"><use href="#treeSilhouette"/></svg>
-  </div>
 
   <div class="clouds" data-clouds="7" data-max="300" id="heroClouds"></div>
   <div id="leaves"></div>
@@ -637,8 +599,7 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
       <p class="kicker intro" style="--d:.25s"><span class="kicker__dot"></span><span data-i18n="kicker">Roblox · Adventure</span></p>
       <div class="hero__head">
         <div class="hero__logo intro" style="--d:.35s">
-          <!-- Изменено: локальный путь к логотипу -->
-          <img src="logo.jpg" width="160" height="160" alt="Lost Remains: Adventure logo" draggable="false">
+          <img src="logo.png" width="160" height="160" alt="Lost Remains: Adventure logo" draggable="false">
           <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
         </div>
         <h1 class="hero__title">
@@ -657,11 +618,6 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
       </div>
     </div>
   </div>
-
-  <svg class="hero__hills" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 70 C 220 20 460 20 720 62 C 980 104 1220 96 1440 46 V130 H0Z" fill="#9be46f" opacity=".55"/>
-    <path d="M0 96 C 260 60 540 66 790 92 C 1040 118 1260 110 1440 82 V130 H0Z" fill="#f1fae6"/>
-  </svg>
 </section>
 
 <div class="overview" id="overview">
@@ -814,8 +770,7 @@ footer{position:relative;margin-top:3rem;background:var(--forest);color:#d7f0dc;
   <div class="wrap">
     <div class="foot">
       <div class="reveal">
-        <!-- Изменено: локальный путь к логотипу -->
-        <div class="foot__brand"><img src="logo.jpg" width="40" height="40" alt="" draggable="false" loading="lazy">Lost Remains<span>: Adventure</span></div>
+        <div class="foot__brand"><img src="logo.png" width="40" height="40" alt="" draggable="false" loading="lazy">Lost Remains<span>: Adventure</span></div>
         <p data-i18n="footer_note">PumKL project. Roblox platform. All characters, events and mechanics are fictional. The visual style is inspired by Wild West aesthetics. Devlog - 1 · 2026</p>
       </div>
       <div class="foot__links reveal-pop">
@@ -885,7 +840,7 @@ be:{
  st_ver:"Версія",st_ver_v:"Devlog - 1",st_status:"Статус",st_status_v:"У распрацоўцы",st_plat:"Платформа",st_plat_v:"Roblox",st_genre:"Жанр",st_genre_v:"Прыгоды",
  overall:"Агульны прагрэс распрацоўкі",overall_sub:"Сярэдняе значэнне па бягучых задачах",
  sec1_t:"Апавяшчэнні",sec1_s:"Націсніце, каб раскрыць",sec2_t:"Статус распрацоўкі",sec2_s:"Дэталізацыя бягучых задач",
- meta_status:"Статус:",em_active:"Актыўная распрацоўка",em_done:"Паспяхова завершана",em_planned:"Чакае пастаноўкі задачы",num_progress:"У прагрэсе",badge_done:"Гатова",
+ meta_status:"Статус:",em_active:"Актыўная распрацоўка",em_done:"Паспяхова завершана",em_planned:"Чакае пастановкі задачы",num_progress:"У прагрэсе",badge_done:"Гатова",
  t_d3:"Новы этап распрацоўкі (мэта пакуль не вызначана)",
  t_d2:"Сістэма тэмпературы/голаду і анты-чыту 2.0",
  t_d1:"Першы запуск гульні і базавыя сістэмы",
@@ -1059,8 +1014,7 @@ function makeClouds(){
       const c=document.createElement('div');c.className='cloud';
       const dur=Math.round(170-depth*90+Math.random()*30);
       c.style.cssText=`width:${w}px;top:${Math.round(Math.random()*70)}%;opacity:${(.7+depth*.3).toFixed(2)};--dur:${dur}s;--delay:-${Math.round(Math.random()*dur)}s;--bob:${(5+Math.random()*4).toFixed(1)}s;z-index:${Math.round(depth*10)}`;
-      
-      // Выбираем случайную форму облака
+
       const randomCloud = cloudTypes[Math.floor(Math.random() * cloudTypes.length)];
       c.innerHTML=`<svg viewBox="0 0 240 120" aria-hidden="true"><use href="${randomCloud}"/></svg>`;
       box.appendChild(c);
@@ -1070,13 +1024,12 @@ function makeClouds(){
 function makeLeaves(){
   if(reduceMotion)return;
   const box=document.getElementById('leaves');
-  for(let i=0;i<15;i++){ // Увеличил количество листьев
+  for(let i=0;i<15;i++){
     const l=document.createElement('span');l.className='leaf';
-    const dur=8+Math.random()*10; // Сделал падение чуть быстрее и разнообразнее
+    const dur=8+Math.random()*10;
     l.style.cssText=`left:${Math.round(Math.random()*90)}%;--s:${Math.round(10+Math.random()*12)}px;--dur:${dur.toFixed(1)}s;--delay:-${(Math.random()*dur).toFixed(1)}s;opacity:${(.55+Math.random()*.4).toFixed(2)}`;
     box.appendChild(l);
   }
-  /* anime "kira-kira" sparkles in the sky */
   for(let i=0;i<10;i++){
     const k=document.createElement('i');k.className='spark';
     const sz=Math.round(8+Math.random()*12);
